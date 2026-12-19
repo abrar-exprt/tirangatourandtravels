@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-<link rel="stylesheet" href="style.css?v=5"/>
+<link rel="stylesheet" href="style.css?v=6"/>
 
 <!-- ═══ Structured Data (JSON-LD) — powers rich results, AI answer
      engines (AEO) and generative search citations (GEO) ═══ -->
@@ -148,7 +148,7 @@
 <meta name="theme-color" content="#0F1115"/>
 </head>
 <body>
-<div class="tricolor"></div>
+<div class="top-pill" aria-hidden="true"><span><b>5+ Years</b> in Kashmir</span><i></i><span><b>500+</b> happy travellers</span><i></i><span><b>~2 hr</b> WhatsApp reply</span></div>
 <header class="site-head" id="nav">
   <div class="wrap head-row">
     <a href="index.html" class="brand" aria-label="Tiranga Tour &amp; Travels, home">
@@ -171,7 +171,7 @@
 </header>
 <main>
 <section class="hero">
-  <img class="hero-bg" src="https://images.unsplash.com/photo-1600845747913-e33543f94892?q=80&w=1544&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Snow mountains and valley in Kashmir" fetchpriority="high"/>
+  <img class="hero-bg" src="https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?w=1920&amp;q=78&amp;auto=format&amp;fit=crop" alt="Tulip Garden in Srinagar, Kashmir, in spring" fetchpriority="high"/>
   <div class="hero-fx"></div>
   <div class="wrap hero-grid">
     <div>
@@ -185,29 +185,40 @@
       </ul>
       <div class="btn-row fade-up" style="animation-delay:.9s">
         <a href="tours.html" class="btn btn-gold">Explore Packages <span>&rarr;</span></a>
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels!%20I%20want%20to%20enquire%20about%20a%20Kashmir%20trip." target="_blank" rel="noopener noreferrer" class="btn btn-white"><i class="fab fa-whatsapp"></i> WhatsApp Adil</a>
+        <a href="#enquire" class="btn btn-white hide-sm">Get a Free Quote</a>
       </div>
     </div>
     <div class="hero-card fade-up" style="animation-delay:1s;--from:24px">
       <div class="hero-card-in">
         <p class="kicker">Free trip plan</p>
-        <h3>Get a Kashmir quote</h3>
-        <p class="small">Reply on WhatsApp &mdash; free, no obligation.</p>
-        <form class="qf" id="quickQuote">
-          <label for="qqName">Your name</label>
-          <input id="qqName" required placeholder="Enter your name" autocomplete="name"/>
-          <label for="qqDest">Trip type</label>
-          <select id="qqDest">
-            <option>Classic Kashmir tour</option>
-            <option>Honeymoon</option>
-            <option>Family holiday</option>
-            <option>Gurez / adventure</option>
-            <option>Taxi only</option>
-            <option>Hotel booking</option>
-          </select>
+        <h3>Get a free Kashmir quote</h3>
+        <p class="small">WhatsApp reply in about 2 hours &mdash; free, no obligation.</p>
+        <form class="qf lead-form" data-source="home_hero" novalidate>
+          <label for="qqName">Your name *</label>
+          <input id="qqName" name="name" required maxlength="90" placeholder="Enter your full name" autocomplete="name"/>
+          <label for="qqPhone">WhatsApp number *</label>
+          <input id="qqPhone" name="phone" type="tel" required maxlength="19" placeholder="Enter your WhatsApp number" autocomplete="tel"/>
+          <div class="qf-desk">
+            <label for="qqType">Trip type</label>
+            <select id="qqType" name="tourType">
+              <option value="">Choose a trip type</option>
+              <option>Classic Kashmir Tour</option>
+              <option>Honeymoon Package</option>
+              <option>Family Tour</option>
+              <option>Adventure Trek</option>
+              <option>Taxi / Vehicle Only</option>
+              <option>Hotel Booking</option>
+            </select>
+          </div>
           <button type="submit" class="btn btn-gold"><i class="fab fa-whatsapp"></i> Get My Free Quote</button>
-          <p class="qf-note"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> &nbsp;500+ travellers hosted</p>
+          <p class="qf-note"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> &nbsp;500+ travellers &bull; 5+ years</p>
         </form>
+        <div class="lead-ok" hidden>
+            <i class="fas fa-check-circle"></i>
+            <h3>Thank you &mdash; got it.</h3>
+            <p>Adil will message you on WhatsApp shortly with a plan for your trip.</p>
+            <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels!%20I%20want%20to%20enquire%20about%20a%20Kashmir%20trip." target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm"><i class="fab fa-whatsapp"></i> Chat now</a>
+          </div>
       </div>
     </div>
   </div>
@@ -216,84 +227,64 @@
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track"><div><span>Local agency from Pampore</span><b>&#10070;</b><span>5+ years on Kashmir roads</span><b>&#10070;</b><span>500+ happy travellers</span><b>&#10070;</b><span>Transparent pricing</span><b>&#10070;</b><span>Reply within 2 hours</span><b>&#10070;</b></div><div><span>Local agency from Pampore</span><b>&#10070;</b><span>5+ years on Kashmir roads</span><b>&#10070;</b><span>500+ happy travellers</span><b>&#10070;</b><span>Transparent pricing</span><b>&#10070;</b><span>Reply within 2 hours</span><b>&#10070;</b></div></div></div>
 
-<section class="sec" id="about">
+<section class="sec sec-xl" id="about">
   <div class="wrap two-col">
     <figure class="framed">
-      <img src="https://images.unsplash.com/photo-1590030951421-70ef3d705755?q=80&amp;w=900&amp;auto=format&amp;fit=crop" alt="Kashmir valley landscape on a Tiranga Tour &amp; Travels trip" loading="lazy" width="900" height="1200"/>
-      <div class="badge-box"><small>Local since</small><b>5+</b><span>years in Kashmir</span></div>
+      <img src="https://images.unsplash.com/photo-1590030951421-70ef3d705755?w=900&amp;q=78&amp;auto=format&amp;fit=crop" alt="Kashmir valley landscape on a Tiranga Tour &amp; Travels trip" loading="lazy" width="900" height="1200"/>
+      <div class="badge-box"><small>Local for</small><b>5+</b><span>years in Kashmir</span></div>
     </figure>
     <div>
-      <p class="kicker">Who we are</p>
-      <h2>Not a call centre. <em>A local who knows the valley.</em></h2>
+      <p class="kicker">Pampore born, Kashmir proud</p>
+      <h2>We don&rsquo;t just book trips. <em>We host them.</em></h2>
       <p>Tiranga Tour &amp; Travels was started by Adil Mohammad Lone in Galander, Pampore &mdash; Kashmir&rsquo;s saffron town. We are a genuinely local agency, not a distant agent booking places we have never seen.</p>
-      <p>That local knowledge is what we offer: which road is open, which hotel matches its photos, and where to find the Kishanganga river, Habba Khatoon peak and the quieter trails most visitors miss.</p>
-      <ul class="ticks">
-        <li>Born and raised in Kashmir</li>
-        <li>500+ travellers from across India</li>
-        <li>Clear pricing, agreed before you travel</li>
-      </ul>
-      <a href="about.html" class="link-arrow">Read our story <i class="fas fa-arrow-right"></i></a>
+      <p>That local knowledge is what we offer: which road is open, which hotel matches its photos, and where to find the quieter meadows and trails most visitors miss.</p>
+      <div class="btn-row">
+        <a href="tours.html" class="link-arrow">Explore our trips <i class="fas fa-arrow-right"></i></a>
+        <a href="contact.html" class="link-arrow">Speak to Adil <i class="fas fa-arrow-right"></i></a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec alt" id="services">
+<section class="sec" id="interests">
   <div class="wrap">
     <div class="sec-head center"><p class="kicker">Explore by interest</p><h2>Find your <em>kind of journey.</em></h2></div>
-    <div class="svc-list">
-      <div class="svc-row">
-        <i class="fas fa-compass"></i>
-        <h3>Kashmir Tours</h3>
-        <p>Srinagar, Gulmarg, Pahalgam and Sonamarg, at a pace that suits you.</p>
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20Kashmir%20tour%20package." target="_blank" rel="noopener noreferrer">Enquire &rarr;</a>
-      </div>
-      <div class="svc-row">
-        <i class="fas fa-mountain"></i>
-        <h3>Valley &amp; Treks</h3>
-        <p>Gurez, Tulail, the Kishanganga river and Razdan Pass.</p>
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20valley%20or%20trekking%20tour." target="_blank" rel="noopener noreferrer">Enquire &rarr;</a>
-      </div>
-      <div class="svc-row">
-        <i class="fas fa-heart"></i>
+    <div class="tiles">
+      <a class="tile" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20honeymoon%20trip." target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-heart" style="color:#f43f5e"></i>
         <h3>Honeymoon</h3>
-        <p>Houseboat nights, a private shikara and a slower itinerary for two.</p>
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20honeymoon%20trip." target="_blank" rel="noopener noreferrer">Enquire &rarr;</a>
-      </div>
-      <div class="svc-row">
-        <i class="fas fa-users"></i>
+        <p>Houseboat nights, a private shikara at sunset and an unhurried pace for two.</p>
+      </a>
+      <a class="tile" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20family%20holiday." target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-users" style="color:#3b82f6"></i>
         <h3>Family</h3>
-        <p>Shorter drives, safe stays and plenty of snow time for the kids.</p>
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20family%20holiday." target="_blank" rel="noopener noreferrer">Enquire &rarr;</a>
-      </div>
-      <div class="svc-row">
-        <i class="fas fa-person-hiking"></i>
+        <p>Shorter drives, safe stays and plenty of snow time for the children.</p>
+      </a>
+      <a class="tile" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20adventure%20tour." target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-mountain" style="color:#10b981"></i>
         <h3>Adventure</h3>
-        <p>Treks, camping and 4&times;4 days on the high routes.</p>
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20adventure%20tour." target="_blank" rel="noopener noreferrer">Enquire &rarr;</a>
-      </div>
-      <div class="svc-row">
-        <i class="fas fa-bus"></i>
+        <p>Treks, camping and 4&times;4 days on the high mountain roads.</p>
+      </a>
+      <a class="tile" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20group%20tour." target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-bus" style="color:#06b6d4"></i>
         <h3>Group Tours</h3>
-        <p>Groups of 10 to 50 with one point of contact throughout.</p>
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20group%20tour." target="_blank" rel="noopener noreferrer">Enquire &rarr;</a>
-      </div>
-      <div class="svc-row">
-        <i class="fas fa-car"></i>
+        <p>Offices, schools and large families &mdash; one point of contact for everyone.</p>
+      </a>
+      <a class="tile" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20taxi." target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-car-side" style="color:#f59e0b"></i>
         <h3>Taxi &amp; Cabs</h3>
         <p>Innova, Ertiga, SUVs and Tempo Travellers with local drivers.</p>
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20taxi%20or%20vehicle." target="_blank" rel="noopener noreferrer">Enquire &rarr;</a>
-      </div>
-      <div class="svc-row">
-        <i class="fas fa-hotel"></i>
+      </a>
+      <a class="tile" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20hotel%20or%20houseboat%20booking." target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-hotel" style="color:#a855f7"></i>
         <h3>Hotels &amp; Houseboats</h3>
-        <p>Stays we have seen and checked ourselves.</p>
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20ask%20about%20a%20hotel%20booking." target="_blank" rel="noopener noreferrer">Enquire &rarr;</a>
-      </div>
+        <p>Stays we have seen in person, from homestays to resorts.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="sec" id="tours-preview">
+<section class="sec alt" id="tours-preview">
   <div class="wrap">
     <div class="sec-head">
       <div><p class="kicker">Tour packages</p><h2>Kashmir <em>tour packages</em>, planned in Pampore.</h2></div>
@@ -303,12 +294,265 @@
   </div>
 </section>
 
-<section class="sec alt" id="why">
+<section class="sec">
+  <div class="wrap feature">
+    <a class="feature-img" href="tours.html"><img src="https://images.unsplash.com/photo-1692287731328-58f55e8950cd?w=1200&amp;q=78&amp;auto=format&amp;fit=crop" alt="Meadows near Srinagar, Kashmir" loading="lazy"/></a>
+    <div>
+      <p class="kicker">Beyond the usual circuit</p>
+      <h2>Doodhpathri &amp; Yousmarg, <em>before the crowds.</em></h2>
+      <p class="lead">Most Kashmir trips stop at Srinagar, Gulmarg and Pahalgam. A short drive from Srinagar, the meadows of Doodhpathri and the pine forests of Yousmarg are just as beautiful &mdash; and far quieter. We can add either as a day trip to any package.</p>
+      <div class="btn-row">
+        <a href="tours.html" class="link-arrow">See our packages <i class="fas fa-arrow-right"></i></a>
+        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20would%20like%20to%20add%20Doodhpathri%20or%20Yousmarg%20to%20my%20Kashmir%20trip." target="_blank" rel="noopener noreferrer" class="link-arrow">Add it to my trip <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark hs-section">
+  <div class="wrap hs-head">
+    <p class="kicker">Your journey, scene by scene</p>
+    <h2>How a Tiranga trip <em>unfolds.</em></h2>
+    <p>A typical week in Kashmir with us &mdash; changed to suit your dates and season.</p>
+  </div>
+  <div class="hscroll">
+    <div class="hs-sticky">
+      <div class="hs-track scenes">
+      <div class="scene">
+        <div class="scene-in">
+          <div class="scene-img"><img src="https://images.unsplash.com/photo-1715457573748-8e8a70b2c1be?w=1000&amp;q=78&amp;auto=format&amp;fit=crop" alt="The arrival, a Tiranga Tour &amp; Travels Kashmir trip" loading="lazy"/></div>
+          <div class="scene-txt">
+            <span class="scene-n">01</span>
+            <h3>The arrival</h3>
+            <p>Your driver is waiting at Srinagar airport with your name on a card. A cup of kahwa, and the first view of Dal Lake on the way in.</p>
+            <div class="scene-of"><span></span>Scene 01 of 06</div>
+          </div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="scene-in">
+          <div class="scene-img"><img src="https://images.unsplash.com/photo-1715457573748-8e8a70b2c1be?w=1000&amp;q=78&amp;auto=format&amp;fit=crop" alt="A night on the lake, a Tiranga Tour &amp; Travels Kashmir trip" loading="lazy"/></div>
+          <div class="scene-txt">
+            <span class="scene-n">02</span>
+            <h3>A night on the lake</h3>
+            <p>A carved wooden houseboat, a shikara ride as the sun goes down, and the lights of the city coming on across the water.</p>
+            <div class="scene-of"><span></span>Scene 02 of 06</div>
+          </div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="scene-in">
+          <div class="scene-img"><img src="https://images.unsplash.com/photo-1651509094074-e8acaeb84d8f?w=1000&amp;q=78&amp;auto=format&amp;fit=crop" alt="Into the mountains, a Tiranga Tour &amp; Travels Kashmir trip" loading="lazy"/></div>
+          <div class="scene-txt">
+            <span class="scene-n">03</span>
+            <h3>Into the mountains</h3>
+            <p>Next morning, Gulmarg. The gondola climbs above the pines &mdash; snow in winter, wildflower meadows in summer.</p>
+            <div class="scene-of"><span></span>Scene 03 of 06</div>
+          </div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="scene-in">
+          <div class="scene-img"><img src="https://images.unsplash.com/photo-1701957494338-95527b753a7f?w=1000&amp;q=78&amp;auto=format&amp;fit=crop" alt="River country, a Tiranga Tour &amp; Travels Kashmir trip" loading="lazy"/></div>
+          <div class="scene-txt">
+            <span class="scene-n">04</span>
+            <h3>River country</h3>
+            <p>Pahalgam and the Lidder. Betaab and Aru valleys, pine forests, and a wood fire in the evening.</p>
+            <div class="scene-of"><span></span>Scene 04 of 06</div>
+          </div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="scene-in">
+          <div class="scene-img"><img src="https://images.unsplash.com/photo-1692287731328-58f55e8950cd?w=1000&amp;q=78&amp;auto=format&amp;fit=crop" alt="A quieter meadow, a Tiranga Tour &amp; Travels Kashmir trip" loading="lazy"/></div>
+          <div class="scene-txt">
+            <span class="scene-n">05</span>
+            <h3>A quieter meadow</h3>
+            <p>A day away from the crowds &mdash; the open meadows of Doodhpathri, where the stream runs white over the stones.</p>
+            <div class="scene-of"><span></span>Scene 05 of 06</div>
+          </div>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="scene-in">
+          <div class="scene-img"><img src="https://images.unsplash.com/photo-1692287731328-58f55e8950cd?w=1000&amp;q=78&amp;auto=format&amp;fit=crop" alt="A saffron goodbye, a Tiranga Tour &amp; Travels Kashmir trip" loading="lazy"/></div>
+          <div class="scene-txt">
+            <span class="scene-n">06</span>
+            <h3>A saffron goodbye</h3>
+            <p>On the way back, a stop in Pampore &mdash; our home town. In late October the saffron fields are in bloom.</p>
+            <div class="scene-of"><span></span>Scene 06 of 06</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark hs-section">
+  <div class="wrap hs-head">
+    <p class="kicker">Where we take you</p>
+    <h2>Explore our destinations. <em>Each one different.</em></h2>
+  </div>
+  <div class="hscroll">
+    <div class="hs-sticky">
+      <div class="hs-track dests">
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1715457573748-8e8a70b2c1be?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Srinagar, Kashmir" loading="lazy"/>
+          <span class="dest-n">01 / 11</span>
+          <div class="dest-body">
+            <h3>Srinagar</h3>
+            <p class="dest-sub">Lakes &amp; gardens</p>
+            <p class="dest-d">Dal Lake, houseboats and shikaras, the Mughal gardens and the old city bazaars.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Srinagar." target="_blank" rel="noopener noreferrer">Plan a Srinagar trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1651509094074-e8acaeb84d8f?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Gulmarg, Kashmir" loading="lazy"/>
+          <span class="dest-n">02 / 11</span>
+          <div class="dest-body">
+            <h3>Gulmarg</h3>
+            <p class="dest-sub">Meadow of flowers</p>
+            <p class="dest-d">The Gulmarg Gondola, skiing from December to March and green meadows in summer.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Gulmarg." target="_blank" rel="noopener noreferrer">Plan a Gulmarg trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1701957494338-95527b753a7f?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Pahalgam, Kashmir" loading="lazy"/>
+          <span class="dest-n">03 / 11</span>
+          <div class="dest-body">
+            <h3>Pahalgam</h3>
+            <p class="dest-sub">Valley of shepherds</p>
+            <p class="dest-d">The Lidder river, Betaab and Aru valleys and the road towards Chandanwari.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Pahalgam." target="_blank" rel="noopener noreferrer">Plan a Pahalgam trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Sonamarg, Kashmir" loading="lazy"/>
+          <span class="dest-n">04 / 11</span>
+          <div class="dest-body">
+            <h3>Sonamarg</h3>
+            <p class="dest-sub">Meadow of gold</p>
+            <p class="dest-d">Thajiwas glacier, the Sindh river and the road on towards Zoji La and Ladakh.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Sonamarg." target="_blank" rel="noopener noreferrer">Plan a Sonamarg trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1566837497312-7be7830ae9b1?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Tulip Garden, Kashmir" loading="lazy"/>
+          <span class="dest-n">05 / 11</span>
+          <div class="dest-body">
+            <h3>Tulip Garden</h3>
+            <p class="dest-sub">Srinagar in spring</p>
+            <p class="dest-d">Asia&rsquo;s largest tulip garden, on the slopes above Dal Lake. In bloom for a few weeks from late March to April.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Tulip%20Garden." target="_blank" rel="noopener noreferrer">Plan a Tulip Garden trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1692287731328-58f55e8950cd?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Doodhpathri, Kashmir" loading="lazy"/>
+          <span class="dest-n">06 / 11</span>
+          <div class="dest-body">
+            <h3>Doodhpathri</h3>
+            <p class="dest-sub">Valley of milk</p>
+            <p class="dest-d">Wide meadows in Budgam where the stream runs white over the stones.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Doodhpathri." target="_blank" rel="noopener noreferrer">Plan a Doodhpathri trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1542401886-65d6c61db217?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Yousmarg, Kashmir" loading="lazy"/>
+          <span class="dest-n">07 / 11</span>
+          <div class="dest-body">
+            <h3>Yousmarg</h3>
+            <p class="dest-sub">Pine &amp; pasture</p>
+            <p class="dest-d">Quiet meadows and pine forest in Budgam &mdash; an easy day trip from Srinagar.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Yousmarg." target="_blank" rel="noopener noreferrer">Plan a Yousmarg trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1593417376544-4c4201061e22?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Aharbal, Kashmir" loading="lazy"/>
+          <span class="dest-n">08 / 11</span>
+          <div class="dest-body">
+            <h3>Aharbal</h3>
+            <p class="dest-sub">Kashmir&rsquo;s waterfall</p>
+            <p class="dest-d">The Vishaw river dropping through a rocky gorge in Kulgam, surrounded by forest.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Aharbal." target="_blank" rel="noopener noreferrer">Plan a Aharbal trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1609115452706-76f80756dbf0?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Betaab Valley, Kashmir" loading="lazy"/>
+          <span class="dest-n">09 / 11</span>
+          <div class="dest-body">
+            <h3>Betaab Valley</h3>
+            <p class="dest-sub">Near Pahalgam</p>
+            <p class="dest-d">A green valley on the Lidder, named after the 1983 film that was shot there.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Betaab%20Valley." target="_blank" rel="noopener noreferrer">Plan a Betaab Valley trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1644979623216-8229a2686299?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Verinag, Kashmir" loading="lazy"/>
+          <span class="dest-n">10 / 11</span>
+          <div class="dest-body">
+            <h3>Verinag</h3>
+            <p class="dest-sub">Source of the Jhelum</p>
+            <p class="dest-d">An octagonal spring and a Mughal garden built in the time of Jahangir.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Verinag." target="_blank" rel="noopener noreferrer">Plan a Verinag trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="dest">
+        <div class="dest-card">
+          <img src="https://images.unsplash.com/photo-1590030951421-70ef3d705755?w=1100&amp;q=78&amp;auto=format&amp;fit=crop" alt="Pampore, Kashmir" loading="lazy"/>
+          <span class="dest-n">11 / 11</span>
+          <div class="dest-body">
+            <h3>Pampore</h3>
+            <p class="dest-sub">The saffron town</p>
+            <p class="dest-d">Our home. Saffron fields that bloom purple in autumn, close to the Avantipora temple ruins.</p>
+            <a class="link-arrow" href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels%21%20I%20want%20to%20visit%20Pampore." target="_blank" rel="noopener noreferrer">Plan a Pampore trip <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec numbers">
+  <img src="https://images.unsplash.com/photo-1591649462430-c88aeea56a4f?w=1600&amp;q=78&amp;auto=format&amp;fit=crop" alt="" loading="lazy"/>
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker">By the numbers</p><h2>A small agency, <em>growing one trip at a time.</em></h2></div>
+    <div class="num-grid">
+      <div><b><span class="count" data-to="500">0</span>+</b><span>Happy travellers</span></div>
+      <div><b><span class="count" data-to="100">0</span>+</b><span>Packages managed</span></div>
+      <div><b><span class="count" data-to="5">0</span>+</b><span>Years of experience</span></div>
+      <div><b>24/7</b><span>WhatsApp support</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="why">
   <div class="wrap diff">
     <div class="diff-head">
-      <p class="kicker">Why travel with us</p>
+      <p class="kicker">Why travellers book with us</p>
       <h2>The Tiranga <em>difference.</em></h2>
-      <p>Locally owned, personally planned, and careful about the small details that make a trip go smoothly.</p>
+      <p>Locally owned. Personally planned. Careful about the small details that turn a holiday into a memory.</p>
       <div class="btn-row"><a href="why-choose-us.html" class="link-arrow">How we work <i class="fas fa-arrow-right"></i></a></div>
     </div>
     <div class="points">
@@ -321,13 +565,50 @@
   </div>
 </section>
 
+<section class="sec alt">
+  <div class="wrap">
+    <div class="sec-head center"><p class="kicker">Everything you need</p><h2>Services <em>we take care of.</em></h2><p>From the moment you land to the day you leave, one local team handles every part of your Kashmir trip.</p></div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="svc-ico"><i class="fas fa-compass"></i></div>
+        <h3>Custom itineraries</h3>
+        <p>Tell us your dates, interests and pace. We plan the days around your group &mdash; no fixed template.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-ico"><i class="fas fa-hotel"></i></div>
+        <h3>Hotel &amp; houseboat booking</h3>
+        <p>Homestays, houseboats and resorts that we have seen in person before suggesting them.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-ico"><i class="fas fa-car"></i></div>
+        <h3>Taxis &amp; airport transfers</h3>
+        <p>Clean, serviced vehicles with local drivers, from airport pickup to the last drop.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-ico"><i class="fas fa-map-signs"></i></div>
+        <h3>Local guides</h3>
+        <p>Guides who know the trails, the history and the best time of day for each place.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-ico"><i class="fas fa-ticket-alt"></i></div>
+        <h3>Gondola &amp; shikara help</h3>
+        <p>We help you plan Gulmarg Gondola tickets and arrange shikara rides on Dal Lake.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-ico"><i class="fas fa-headset"></i></div>
+        <h3>Support during the trip</h3>
+        <p>Adil stays on WhatsApp throughout. If a road closes, we rework the day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="gallery">
   <div class="wrap">
     <div class="sec-head"><div><p class="kicker">Through the lens</p><h2>A valley, <em>unfiltered.</em></h2></div></div>
     <div class="gal-filter" id="galFilters">
       <button class="gal-btn on" data-cat="all">All</button>
       <button class="gal-btn" data-cat="kashmir">Kashmir</button>
-      <button class="gal-btn" data-cat="gurez">Gurez</button>
       <button class="gal-btn" data-cat="adventure">Adventure</button>
     </div>
     <div class="gal-grid" id="galGrid"></div>
@@ -336,20 +617,26 @@
 
 <section class="sec dark">
   <div class="wrap">
-    <div class="sec-head center"><p class="kicker">From our travellers</p><h2>Stories <em>they carried home.</em></h2></div>
-    <div class="quotes">
-      <blockquote>
-        <p>&ldquo;An absolutely unforgettable experience in Kashmir! Adil bhai arranged everything perfectly &mdash; vehicle, homestay, local food and guided walks. Highly recommended!&rdquo;</p>
-        <cite data-i="RK"><span><b>Rahul Kapoor</b>Delhi &middot; Kashmir valley tour</span></cite>
-      </blockquote>
-      <blockquote>
-        <p>&ldquo;The family package was seamlessly arranged &mdash; from Srinagar to Pahalgam to Gulmarg. Every detail taken care of. Will book again!&rdquo;</p>
-        <cite data-i="SA"><span><b>Suresh &amp; Anita</b>Mumbai &middot; Family tour</span></cite>
-      </blockquote>
-      <blockquote>
-        <p>&ldquo;They know every corner and hidden gem. The Kishanganga trek was extraordinary.&rdquo;</p>
-        <cite data-i="AM"><span><b>Arjun Mehta</b>Bangalore &middot; Adventure trek</span></cite>
-      </blockquote>
+    <div class="sec-head center"><p class="kicker">Letters from our travellers</p><h2>Stories <em>they carried home.</em></h2></div>
+    <div class="tcar">
+      <div class="tcar-track quotes" id="tTrack">
+        <blockquote class="tslide">
+          <p>&ldquo;An absolutely unforgettable experience in Kashmir! Adil bhai arranged everything perfectly &mdash; vehicle, homestay, local food and guided walks. Highly recommended!&rdquo;</p>
+          <cite data-i="RK"><span><b>Rahul Kapoor</b>Delhi &middot; Kashmir valley tour</span></cite>
+        </blockquote>
+        <blockquote class="tslide">
+          <p>&ldquo;The family package was seamlessly arranged &mdash; from Srinagar to Pahalgam to Gulmarg. Every detail taken care of. Will book again!&rdquo;</p>
+          <cite data-i="SA"><span><b>Suresh &amp; Anita</b>Mumbai &middot; Family tour</span></cite>
+        </blockquote>
+        <blockquote class="tslide">
+          <p>&ldquo;They know every corner and hidden gem.&rdquo;</p>
+          <cite data-i="AM"><span><b>Arjun Mehta</b>Bangalore &middot; Adventure trek</span></cite>
+        </blockquote>
+      </div>
+      <div class="tcar-nav">
+        <button type="button" data-dir="-1" aria-label="Previous review"><i class="fas fa-arrow-left"></i></button>
+        <button type="button" data-dir="1" aria-label="Next review"><i class="fas fa-arrow-right"></i></button>
+      </div>
     </div>
   </div>
 </section>
@@ -378,32 +665,99 @@
   </div>
 </section>
 
-<section class="cta-band">
-  <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&amp;q=75" alt="" loading="lazy"/>
-  <div class="wrap cta-grid">
+<section id="enquire" class="enquire">
+  <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&amp;q=78&amp;auto=format&amp;fit=crop" alt="" loading="lazy"/>
+  <div class="wrap enquire-grid">
     <div>
       <p class="kicker">Plan your Kashmir trip</p>
-      <h2>Tell us your dates. <em>We&rsquo;ll handle the rest.</em></h2>
-      <p>Share your travel dates, group size and what you&rsquo;d love to see. Adil will reply on WhatsApp with a plan and a clear price &mdash; usually within two hours.</p>
-    </div>
-    <div class="cta-card">
-      <p class="kicker">Call or WhatsApp</p>
+      <h2>Let&rsquo;s plan <em>your valley story.</em></h2>
+      <p>Tell us about the trip you have in mind. Adil will put together an itinerary and a clear price, and reply on WhatsApp &mdash; usually within two hours.</p>
       <a href="tel:+919541971058" class="big-phone">+91 95419 71058</a>
-      <span>7 am &ndash; 10 pm, every day</span>
-      <div class="btn-row">
-        <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels!%20I%20want%20to%20enquire%20about%20a%20Kashmir%20trip." target="_blank" rel="noopener noreferrer" class="btn btn-gold"><i class="fab fa-whatsapp"></i> Message on WhatsApp</a>
-        <a href="contact.html" class="btn btn-white">Send an enquiry</a>
-      </div>
+    </div>
+    <div class="enquire-card">
+      <form class="lead-form ef" data-source="home_enquiry" novalidate>
+        <div class="fr">
+          <div class="fg"><label for="efName">Full name *</label><input id="efName" name="name" required maxlength="90" placeholder="Enter your full name"/></div>
+          <div class="fg"><label for="efPhone">WhatsApp number *</label><input id="efPhone" name="phone" type="tel" required maxlength="19" placeholder="Enter your WhatsApp number"/></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><label for="efEmail">Email</label><input id="efEmail" name="email" type="email" maxlength="140" placeholder="you@example.com"/></div>
+          <div class="fg"><label for="efDest">Destination</label>
+            <select id="efDest" name="destination"><option value="">Choose a destination</option><option>Srinagar</option><option>Gulmarg</option><option>Pahalgam</option><option>Sonamarg</option><option>Doodhpathri</option><option>Multi-destination Kashmir</option></select></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><label for="efDate">Travel dates</label><input id="efDate" name="travelDate" maxlength="60" placeholder="e.g. 15&ndash;22 Apr 2027"/></div>
+          <div class="fg"><label for="efGroup">Group size</label>
+            <select id="efGroup" name="travellers"><option>1 Adult</option><option selected>2 Adults</option><option>2 Adults + 1 Child</option><option>Family (4)</option><option>Family (5+)</option><option>Group (8+)</option></select></div>
+        </div>
+        <div class="fr">
+          <div class="fg"><label for="efBudget">Budget (per person)</label>
+            <select id="efBudget" name="budget"><option>Under &#8377;15,000</option><option selected>&#8377;15,000 &ndash; &#8377;30,000</option><option>&#8377;30,000 &ndash; &#8377;50,000</option><option>&#8377;50,000+</option></select></div>
+          <div class="fg"><label for="efType">Trip type</label>
+            <select id="efType" name="tourType"><option>Honeymoon Package</option><option>Family Tour</option><option>Adventure Trek</option><option>Classic Kashmir Tour</option><option>Group Tour</option><option>Taxi / Vehicle Only</option></select></div>
+        </div>
+        <div class="fg"><label for="efMsg">Anything we should know?</label><textarea id="efMsg" name="message" rows="3" maxlength="1900" placeholder="Special occasions, food preferences, accessibility&hellip;"></textarea></div>
+        <button type="submit" class="btn btn-gold ef-btn">Send Enquiry <i class="fas fa-paper-plane"></i></button>
+        <p class="form-note">We reply within about 2 hours. No spam, ever.</p>
+      </form>
+      <div class="lead-ok" hidden>
+            <i class="fas fa-check-circle"></i>
+            <h3>Thank you &mdash; got it.</h3>
+            <p>Adil will message you on WhatsApp shortly with a plan for your trip.</p>
+            <a href="https://wa.me/919541971058?text=Hi%20Tiranga%20Tour%20%26%20Travels!%20I%20want%20to%20enquire%20about%20a%20Kashmir%20trip." target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm"><i class="fab fa-whatsapp"></i> Chat now</a>
+          </div>
     </div>
   </div>
 </section>
+
 <script>
-document.getElementById('quickQuote').addEventListener('submit',function(e){
-  e.preventDefault();
-  var n=document.getElementById('qqName').value.trim(), t=document.getElementById('qqDest').value;
-  var msg='Hi Tiranga Tour & Travels! My name is '+(n||'')+'. I would like a free quote for: '+t+'.';
-  window.open('https://wa.me/919541971058?text='+encodeURIComponent(msg),'_blank','noopener');
-});
+(function(){
+  /* pinned sideways scroll on desktop, swipe cards on mobile */
+  var secs=[].slice.call(document.querySelectorAll('.hscroll'));
+  function desk(){ return window.innerWidth>=768; }
+  function size(){
+    secs.forEach(function(s){
+      var t=s.querySelector('.hs-track');
+      if(!desk()){ s.style.height=''; t.style.transform=''; s._d=0; return; }
+      var d=Math.max(t.scrollWidth-window.innerWidth,0); s._d=d;
+      s.style.height=(d+window.innerHeight)+'px';
+    });
+    tick();
+  }
+  function tick(){
+    if(!desk()) return;
+    secs.forEach(function(s){
+      var r=s.getBoundingClientRect(), p=Math.min(Math.max(-r.top/(s._d||1),0),1);
+      s.querySelector('.hs-track').style.transform='translate3d('+(-p*s._d)+'px,0,0)';
+    });
+  }
+  var raf=0;
+  window.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(function(){raf=0;tick();}); },{passive:true});
+  window.addEventListener('resize',size);
+  window.addEventListener('load',size); size();
+
+  /* counters */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.querySelectorAll('.count').forEach(function(c){
+        var to=+c.dataset.to, n=0, st=Math.max(1,Math.ceil(to/45));
+        var iv=setInterval(function(){ n=Math.min(n+st,to); c.textContent=n; if(n>=to) clearInterval(iv); },30);
+      });
+      io.unobserve(e.target);
+    });
+  },{threshold:.35});
+  var ng=document.querySelector('.num-grid'); if(ng) io.observe(ng);
+
+  /* review slider */
+  var tr=document.getElementById('tTrack');
+  document.querySelectorAll('.tcar-nav button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var card=tr.querySelector('.tslide'); var w=card?card.getBoundingClientRect().width+20:300;
+      tr.scrollBy({left:w*(+b.dataset.dir),behavior:'smooth'});
+    });
+  });
+})();
 </script>
 </main>
 <footer>
@@ -457,6 +811,6 @@ document.getElementById('quickQuote').addEventListener('submit',function(e){
     <div class="tm-body" id="tmBody"></div>
   </div>
 </div>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

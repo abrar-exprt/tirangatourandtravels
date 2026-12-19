@@ -25,12 +25,6 @@
 
   /* ── DEFAULTS ─────────────────────────────────────────────── */
   var DEF_TOURS = [
-    { id:'t1', title:'Gurez Valley Expedition', cat:'gurez', duration:'4N/5D', groupSize:'Any',
-      badge:'badge-gold', badgeText:'Popular', order:1,
-      image:'https://images.unsplash.com/photo-1626714638456-5f14c9427ad4?w=600&q=85',
-      desc:'Explore the breathtaking Gurez Valley — pristine destinations, Dard culture, Kishanganga River and majestic Himalayan peaks.',
-      includes:['Hotel/Homestay','Daily Meals','AC Vehicle','Expert Guide','All Sightseeing'],
-      itinerary:['Arrival Srinagar, drive to Gurez','Habba Khatoon Peak, Dawar town','Tulail Valley, Kishanganga River trek','Razdan Pass, local village visit','Return Srinagar, departure'] },
     { id:'t2', title:'Classic Kashmir Tour', cat:'kashmir', duration:'5N/6D', groupSize:'Families',
       badge:'badge-royal', badgeText:'Best Seller', order:2,
       image:'https://images.unsplash.com/photo-1591649462430-c88aeea56a4f?w=600&q=85',
@@ -43,12 +37,6 @@
       desc:'Dreamy honeymoon — luxury houseboat, private shikara rides and candlelit dinners.',
       includes:['Luxury Houseboat','All Meals','Couple Activities','Private Vehicle','Rose Decoration'],
       itinerary:['Arrival, houseboat check-in, sunset shikara','Dal Lake, Mughal Gardens','Gulmarg gondola, romantic dinner','Pahalgam, Betaab Valley','Sonamarg glacier','Shopping & departure'] },
-    { id:'t4', title:'Adventure Gurez Trek', cat:'adventure', duration:'3N/4D', groupSize:'4-12',
-      badge:'badge-green', badgeText:'Adventure', order:4,
-      image:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=85',
-      desc:'Adrenaline-filled adventure — trekking, camping, river crossings in the Gurez Himalayas.',
-      includes:['Camping Equipment','All Meals','Trek Guide','Transport','Safety Gear'],
-      itinerary:['Drive Srinagar to Gurez, base camp','Razdan Pass trek, panoramic views','Kishanganga River trek & camping','Return Srinagar, departure'] },
     { id:'t5', title:'Family Kashmir Package', cat:'family', duration:'7N/8D', groupSize:'Families',
       badge:'badge-royal', badgeText:'Family', order:5,
       image:'https://images.unsplash.com/photo-1623996732821-66f739df7280?w=600&q=85',
@@ -79,7 +67,7 @@
     { id:'c4', name:'Tata Safari / Scorpio', sub:'SUV 4WD', featured:false, order:4,
       image:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=85',
       specs:['6 Passengers','4WD','AC + Heater','Off-road Capable','Expert Driver'],
-      desc:'For rugged Gurez mountain roads and adventure trips.' },
+      desc:'For rugged mountain roads and adventure trips.' },
     { id:'c5', name:'Suzuki Dzire / Swift', sub:'Economy Sedan', featured:false, order:5,
       image:'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=85',
       specs:['4 Passengers','2 Bags','AC','Fuel Efficient','City & Highway'],
@@ -103,10 +91,6 @@
       image:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=85',
       specs:['River View','Bonfire Nights','Free Breakfast','Free WiFi','Family Rooms'],
       desc:'Cosy riverside property in Pahalgam, perfect for families and nature lovers.' },
-    { id:'h4', name:'Gurez Valley Homestay', sub:'Gurez &bull; Local Experience', featured:false, order:4, price:'₹2,800/night',
-      image:'https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=600&q=85',
-      specs:['Authentic Dard Cuisine','Mountain View','Homely Stay','Local Host','Bonfire'],
-      desc:'Experience genuine Gurez hospitality with a local family, home-cooked meals and mountain views.' },
     { id:'h5', name:'Sonamarg Glacier Cottages', sub:'Sonamarg &bull; Boutique', featured:false, order:5, price:'₹6,200/night',
       image:'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&q=85',
       specs:['Glacier View','Bonfire Nights','Free Breakfast','Heated Rooms','Free WiFi'],
@@ -118,14 +102,14 @@
   ];
 
   var DEF_GAL = [
-    { id:'g1', url:'https://images.unsplash.com/photo-1626714638456-5f14c9427ad4?w=800&q=85', caption:'Gurez Valley', cat:'gurez', order:1 },
+    { id:'g1', url:'https://images.unsplash.com/photo-1626714638456-5f14c9427ad4?w=800&q=85', caption:'Kashmir Valley', cat:'kashmir', order:1 },
     { id:'g2', url:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=85', caption:'Kashmir Mountains', cat:'kashmir', order:2 },
     { id:'g3', url:'https://images.unsplash.com/photo-1591649462430-c88aeea56a4f?w=800&q=85', caption:'Dal Lake Srinagar', cat:'kashmir', order:3 },
     { id:'g4', url:'https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=800&q=85', caption:'Scenic Kashmir', cat:'kashmir', order:4 },
-    { id:'g5', url:'https://images.unsplash.com/photo-1584732200355-486a95263014?w=800&q=85', caption:'Snow Peaks Gurez', cat:'gurez', order:5 },
-    { id:'g6', url:'https://images.unsplash.com/photo-1692287731328-58f55e8950cd?w=800&q=85', caption:'Mountain Meadow', cat:'gurez', order:6 },
+    { id:'g5', url:'https://images.unsplash.com/photo-1584732200355-486a95263014?w=800&q=85', caption:'Snow Peaks', cat:'kashmir', order:5 },
+    { id:'g6', url:'https://images.unsplash.com/photo-1692287731328-58f55e8950cd?w=800&q=85', caption:'Mountain Meadow', cat:'kashmir', order:6 },
     { id:'g7', url:'https://images.unsplash.com/photo-1623996732821-66f739df7280?w=800&q=85', caption:'Green Valley Kashmir', cat:'kashmir', order:7 },
-    { id:'g8', url:'https://images.unsplash.com/photo-1593417376544-4c4201061e22?w=800&q=85', caption:'River View Gurez', cat:'gurez', order:8 },
+    { id:'g8', url:'https://images.unsplash.com/photo-1593417376544-4c4201061e22?w=800&q=85', caption:'River View', cat:'kashmir', order:8 },
     { id:'g9', url:'https://images.unsplash.com/photo-1542401886-65d6c61db217?w=800&q=85', caption:'Adventure Travel', cat:'adventure', order:9 }
   ];
 
@@ -593,6 +577,33 @@
       }, 700);
     });
   }
+
+  /* ══════════════════════════════════════════════════
+     LEAD FORMS (homepage hero + enquiry) → tiranga_enquiries
+  ══════════════════════════════════════════════════ */
+  document.querySelectorAll('form.lead-form').forEach(function(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var name = String(fd.get('name') || '').trim();
+      var phone = String(fd.get('phone') || '').trim();
+      if (!name || !phone) { toast('Please enter your name and WhatsApp number.', 'err'); return; }
+      if (name.length > 95 || phone.length > 19) { toast('Please check your name and number.', 'err'); return; }
+      var data = { source: form.getAttribute('data-source') || 'website', status: 'new' };
+      fd.forEach(function(v, k) { v = String(v).trim(); if (v) data[k] = v; });
+      var btn = form.querySelector('button[type=submit]');
+      if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...'; }
+      onFB(function(db, f) {
+        data.createdAt = f.serverTimestamp();
+        f.addDoc(f.collection(db, COLS.enquiries), data).catch(function(err) { console.warn('Enquiry save error:', err); });
+      });
+      setTimeout(function() {
+        form.hidden = true;
+        var ok = form.parentNode.querySelector('.lead-ok');
+        if (ok) ok.hidden = false;
+      }, 700);
+    });
+  });
 
   /* ══════════════════════════════════════════════════
      PAGE INIT
