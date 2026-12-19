@@ -1,5 +1,5 @@
 /* ================================================================
-   TIRANGA TOUR & TRAVELS — script.js  (Firebase Connected — v2)
+   TIRANGA TOUR & TRAVELS — script.js  (Firebase Connected — v3)
    All public pages pull live data from Firestore.
    Admin panel writes → pages reflect changes instantly on reload.
    ================================================================ */
@@ -318,8 +318,8 @@
         + '<span><i class="fas fa-users"></i>' + (t.groupSize || '') + '</span></div>'
         + '<p class="tour-desc">' + (t.desc || t.description || '') + '</p>'
         + '<div class="tour-footer"><div class="tour-acts">'
-        + '<a href="' + wa + '" target="_blank" class="btn btn-wa btn-sm"><i class="fab fa-whatsapp"></i> Inquire</a>'
-        + '<button class="btn btn-royal btn-sm" data-tid="' + t.id + '"><i class="fas fa-info-circle"></i> Details</button>'
+        + '<a href="' + wa + '" target="_blank" class="btn btn-wa btn-sm"><i class="fab fa-whatsapp"></i> Enquire</a>'
+        + '<button class="btn btn-royal btn-sm" data-tid="' + t.id + '">Details</button>'
         + '</div></div></div></div>';
     }).join('');
 
@@ -366,7 +366,7 @@
     img.src = fbImg(t.image);
     img.onerror = function() { this.src = 'https://images.unsplash.com/photo-1626714638456-5f14c9427ad4?w=600'; };
     var inc = (t.includes || []).map(function(x) {
-      return '<span><i class="fas fa-check" style="color:var(--gold);margin-right:4px;font-size:9px"></i>' + x + '</span>';
+      return '<span>' + x + '</span>';
     }).join('');
     var itin = (t.itinerary || []).map(function(d, i) {
       return '<div class="itin-row"><div class="itin-n">' + (i+1) + '</div><p>' + d + '</p></div>';
@@ -412,14 +412,14 @@
       }).join('');
       return '<div class="car-card rv">'
         + '<div class="car-img">'
-        + (c.featured ? '<div style="position:absolute;top:12px;left:12px;z-index:2"><span class="car-feat"><i class="fas fa-star"></i> Most Popular</span></div>' : '')
+        + (c.featured ? '<span class="car-feat">Most booked</span>' : '')
         + '<img src="' + fbImg(c.image, 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600') + '" alt="' + (c.name || '') + '" loading="lazy" onerror="this.src=\'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600\'">'
         + '</div>'
         + '<div class="car-body">'
         + '<span class="car-sub">' + (c.sub || '') + '</span>'
         + '<h3>' + (c.name || '') + '</h3>'
         + '<div class="car-specs">' + specs + '</div>'
-        + '<p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">' + (c.desc || c.description || '') + '</p>'
+        + '<p class="tour-desc" style="-webkit-line-clamp:4">' + (c.desc || c.description || '') + '</p>'
         + '<a href="' + wa + '" target="_blank" class="btn btn-wa" style="width:100%;justify-content:center"><i class="fab fa-whatsapp"></i> Inquire on WhatsApp</a>'
         + '</div></div>';
     }).join('');
@@ -454,15 +454,15 @@
       }).join('');
       return '<div class="car-card rv">'
         + '<div class="car-img">'
-        + (h.featured ? '<div style="position:absolute;top:12px;left:12px;z-index:2"><span class="car-feat"><i class="fas fa-star"></i> Most Popular</span></div>' : '')
-        + (h.price ? '<div style="position:absolute;top:12px;right:12px;z-index:2"><span class="car-feat" style="background:linear-gradient(135deg,var(--royal),var(--royal-mid))">' + h.price + '</span></div>' : '')
+        + (h.featured ? '<span class="car-feat">Guest favourite</span>' : '')
+        + (h.price ? '<span class="price-tag">' + h.price + '</span>' : '')
         + '<img src="' + fbImg(h.image, 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600') + '" alt="' + (h.name || '') + '" loading="lazy" onerror="this.src=\'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600\'">'
         + '</div>'
         + '<div class="car-body">'
         + '<span class="car-sub">' + (h.sub || '') + '</span>'
         + '<h3>' + (h.name || '') + '</h3>'
         + '<div class="car-specs">' + specs + '</div>'
-        + '<p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">' + (h.desc || h.description || '') + '</p>'
+        + '<p class="tour-desc" style="-webkit-line-clamp:4">' + (h.desc || h.description || '') + '</p>'
         + '<a href="' + wa + '" target="_blank" class="btn btn-wa" style="width:100%;justify-content:center"><i class="fab fa-whatsapp"></i> Book on WhatsApp</a>'
         + '</div></div>';
     }).join('');
@@ -592,93 +592,6 @@
         if (ok) ok.style.display = 'block';
       }, 700);
     });
-  }
-
-  /* ══════════════════════════════════════════════════
-     BOOKING FORMS → WHATSAPP
-     Any <form data-wa-form> collects its filled fields,
-     saves a copy to Firestore and opens WhatsApp chat.
-  ══════════════════════════════════════════════════ */
-  function fmtDate(v) {
-    var d = new Date(v + 'T00:00:00');
-    if (isNaN(d)) return v;
-    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-  }
-  document.querySelectorAll('form[data-wa-form]').forEach(function(form) {
-    var dIn = form.querySelector('input[type="date"]');
-    if (dIn) {
-      var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset());
-      dIn.min = t.toISOString().slice(0, 10);
-    }
-    form.querySelectorAll('input,select,textarea').forEach(function(el) {
-      el.addEventListener('input', function() { el.classList.remove('bk-err'); });
-      el.addEventListener('change', function() { el.classList.remove('bk-err'); });
-    });
-
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      // Required fields
-      var firstBad = null;
-      form.querySelectorAll('[required]').forEach(function(el) {
-        var empty = !String(el.value || '').trim();
-        el.classList.toggle('bk-err', empty);
-        if (empty && !firstBad) firstBad = el;
-      });
-      if (firstBad) {
-        toast('Please fill in ' + (firstBad.getAttribute('data-label') || 'all required fields') + '.', 'err');
-        firstBad.focus(); return;
-      }
-      var ph = form.querySelector('[name="phone"]');
-      if (ph && ph.value.replace(/\D/g, '').length < 10) {
-        ph.classList.add('bk-err');
-        toast('Please enter a valid phone number (10+ digits).', 'err');
-        ph.focus(); return;
-      }
-
-      // Build WhatsApp message from filled fields (in form order)
-      var lines = ['*New Booking Enquiry - Tiranga Tour & Travels*', ''];
-      var data  = { source: form.getAttribute('data-source') || 'booking_form', status: 'new', page: location.pathname };
-      Array.prototype.forEach.call(form.elements, function(el) {
-        if (!el.name || el.type === 'submit' || el.type === 'button') return;
-        var v = String(el.value || '').trim();
-        if (!v) return;
-        data[el.name] = v;
-        lines.push('*' + (el.getAttribute('data-label') || el.name) + ':* ' + (el.type === 'date' ? fmtDate(v) : v));
-      });
-      lines.push('', 'Please share the best package and price. Thank you!');
-      var url = 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(lines.join('\n'));
-
-      // Keep a copy in admin enquiries (non-blocking)
-      onFB(function(db, f) {
-        try {
-          data.createdAt = f.serverTimestamp();
-          f.addDoc(f.collection(db, COLS.enquiries), data).catch(function() {});
-        } catch (err) {}
-      });
-
-      var btn = form.querySelector('[type="submit"]');
-      var html = btn ? btn.innerHTML : '';
-      if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening WhatsApp…'; }
-      toast('Opening WhatsApp with your details…', 'ok');
-
-      var win = window.open(url, '_blank');
-      if (!win) window.location.href = url;   // popup blocked / in-app browser
-
-      setTimeout(function() {
-        if (btn) { btn.disabled = false; btn.innerHTML = html; }
-      }, 2500);
-    });
-  });
-
-  // Hide floating buttons on phones while a booking form is on screen
-  if ('IntersectionObserver' in window) {
-    var bkVis = new Set();
-    var bkObs = new IntersectionObserver(function(entries) {
-      entries.forEach(function(en) { en.isIntersecting ? bkVis.add(en.target) : bkVis.delete(en.target); });
-      document.body.classList.toggle('bk-visible', bkVis.size > 0);
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.bk-card').forEach(function(el) { bkObs.observe(el); });
   }
 
   /* ══════════════════════════════════════════════════
